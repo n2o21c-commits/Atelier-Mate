@@ -22,30 +22,35 @@ export function MainTabs() {
       onValueChange={v => setActiveTab(v as MainTab)}
       className="flex flex-col flex-1"
     >
-      <div className="max-w-lg mx-auto w-full px-4 pt-3">
-        <TabsList className="w-full grid grid-cols-4">
+      <div className="max-w-xl mx-auto w-full px-6 pt-6">
+        <TabsList className="w-full h-12 p-1.5 bg-secondary border-2 border-border rounded-xl grid grid-cols-4">
           {(Object.keys(TAB_LABELS) as MainTab[]).map(tab => (
-            <TabsTrigger key={tab} value={tab} className="text-xs sm:text-sm">
+            <TabsTrigger 
+              key={tab} 
+              value={tab} 
+              className="text-xs sm:text-sm font-bold rounded-lg data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-md data-[state=active]:border data-[state=active]:border-border/30 transition-all duration-200"
+            >
               {TAB_LABELS[tab]}
             </TabsTrigger>
           ))}
         </TabsList>
       </div>
 
-      <div className="max-w-lg mx-auto w-full px-4 py-4 flex-1">
-        <TabsContent value="converter" className="mt-0">
+      <div className="max-w-xl mx-auto w-full px-6 py-6 flex-1">
+        <TabsContent value="converter" className="mt-0 focus-visible:outline-none animate-in fade-in slide-in-from-bottom-2 duration-300">
           <ConverterTab />
         </TabsContent>
-        <TabsContent value="calculator" className="mt-0">
+        <TabsContent value="calculator" className="mt-0 focus-visible:outline-none animate-in fade-in zoom-in-95 duration-500">
           <GeneralCalculator />
         </TabsContent>
-        <TabsContent value="finance" className="mt-0">
+        <TabsContent value="finance" className="mt-0 focus-visible:outline-none animate-in fade-in zoom-in-95 duration-500">
           <FinanceTab />
         </TabsContent>
-        <TabsContent value="dday" className="mt-0">
+        <TabsContent value="dday" className="mt-0 focus-visible:outline-none animate-in fade-in zoom-in-95 duration-500">
           <DDayTab />
         </TabsContent>
       </div>
     </Tabs>
+
   );
 }

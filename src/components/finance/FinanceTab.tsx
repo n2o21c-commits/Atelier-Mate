@@ -19,13 +19,18 @@ export function FinanceTab() {
       value={financeSubTab}
       onValueChange={v => setFinanceSubTab(v as FinanceSubTab)}
     >
-      <TabsList className="w-full grid grid-cols-3 mb-4">
+      <TabsList className="w-full h-11 p-1 bg-muted/20 border border-border/30 rounded-xl grid grid-cols-3 mb-6">
         {(Object.keys(SUB_TAB_LABELS) as FinanceSubTab[]).map(tab => (
-          <TabsTrigger key={tab} value={tab} className="text-xs sm:text-sm">
+          <TabsTrigger 
+            key={tab} 
+            value={tab} 
+            className="text-xs sm:text-sm font-medium rounded-lg data-[state=active]:bg-background data-[state=active]:text-primary data-[state=active]:shadow-sm transition-all duration-200"
+          >
             {SUB_TAB_LABELS[tab]}
           </TabsTrigger>
         ))}
       </TabsList>
+
 
       <TabsContent value="vat" className="mt-0">
         <VatCalculator />

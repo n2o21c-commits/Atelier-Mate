@@ -119,14 +119,14 @@ export function ConverterTab() {
 
   return (
     <div className="space-y-4">
-      <Card>
-        <CardHeader className="pb-3">
-          <CardTitle className="text-sm font-medium text-muted-foreground">설정</CardTitle>
+      <Card className="bg-card border-2 border-border shadow-md rounded-2xl overflow-hidden">
+        <CardHeader className="pb-4 pt-6 px-6 bg-secondary/30 border-b border-border/50">
+          <CardTitle className="text-xs font-black text-foreground tracking-widest uppercase">설정</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-3">
-          <div className="grid grid-cols-2 gap-3">
-            <div className="space-y-1.5">
-              <Label className="text-xs">변환 단위</Label>
+        <CardContent className="py-6 px-6">
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label className="text-[11px] font-bold text-foreground/80 ml-1">변환 단위</Label>
               <Select
                 value={converterType}
                 onValueChange={v => {
@@ -136,12 +136,12 @@ export function ConverterTab() {
                   lastChangedSide.current = null;
                 }}
               >
-                <SelectTrigger className="h-9 text-sm">
+                <SelectTrigger className="h-11 rounded-xl bg-background border-2 border-border text-sm font-semibold focus:ring-primary/20 transition-all">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="rounded-xl border-2 border-border">
                   {CONVERTER_TYPES.map(t => (
-                    <SelectItem key={t.value} value={t.value}>
+                    <SelectItem key={t.value} value={t.value} className="rounded-lg font-medium">
                       {t.label}
                     </SelectItem>
                   ))}
@@ -149,18 +149,18 @@ export function ConverterTab() {
               </Select>
             </div>
 
-            <div className="space-y-1.5">
-              <Label className="text-xs">소수점 자리</Label>
+            <div className="space-y-2">
+              <Label className="text-[11px] font-bold text-foreground/80 ml-1">소수점 자리</Label>
               <Select
                 value={String(precision)}
                 onValueChange={v => setPrecision(Number(v))}
               >
-                <SelectTrigger className="h-9 text-sm">
+                <SelectTrigger className="h-11 rounded-xl bg-background border-2 border-border text-sm font-semibold focus:ring-primary/20 transition-all">
                   <SelectValue />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="rounded-xl border-2 border-border">
                   {PRECISION_OPTIONS.map(o => (
-                    <SelectItem key={o.value} value={String(o.value)}>
+                    <SelectItem key={o.value} value={String(o.value)} className="rounded-lg font-medium">
                       {o.label}
                     </SelectItem>
                   ))}
@@ -171,16 +171,16 @@ export function ConverterTab() {
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader className="pb-3">
-          <CardTitle className="text-sm font-medium text-muted-foreground flex items-center gap-2">
-            <ArrowLeftRight className="h-4 w-4" />
-            변환
+      <Card className="bg-card border-2 border-border shadow-lg rounded-2xl overflow-hidden">
+        <CardHeader className="pb-4 pt-6 px-6 bg-secondary/30 border-b border-border/50">
+          <CardTitle className="text-xs font-black text-foreground tracking-widest uppercase flex items-center gap-2">
+            <ArrowLeftRight className="h-3.5 w-3.5" />
+            실시간 변환
           </CardTitle>
         </CardHeader>
-        <CardContent className="space-y-3">
-          <div className="space-y-1.5">
-            <Label className="text-xs uppercase tracking-wider text-muted-foreground">
+        <CardContent className="py-8 px-6 space-y-6">
+          <div className="relative group">
+            <Label className="absolute left-4 top-3 text-[10px] font-black uppercase tracking-widest text-primary transition-colors">
               {units.from}
             </Label>
             <Input
@@ -189,16 +189,18 @@ export function ConverterTab() {
               placeholder="0"
               value={leftValue}
               onChange={e => handleLeftChange(e.target.value)}
-              className="font-[Inter] text-right tabular-nums text-base"
+              className="h-20 pt-8 pb-2 px-4 bg-background border-2 border-border rounded-xl font-[Inter] font-bold text-right tabular-nums text-3xl text-foreground focus-visible:ring-primary/30 focus-visible:border-primary transition-all duration-200"
             />
           </div>
 
-          <div className="flex items-center justify-center py-1">
-            <ArrowLeftRight className="h-4 w-4 text-muted-foreground" />
+          <div className="flex items-center justify-center -my-3 relative z-10">
+            <div className="p-3 rounded-full bg-primary text-primary-foreground shadow-lg border-2 border-background animate-in fade-in zoom-in spin-in-90 duration-500">
+              <ArrowLeftRight className="h-5 w-5" />
+            </div>
           </div>
 
-          <div className="space-y-1.5">
-            <Label className="text-xs uppercase tracking-wider text-muted-foreground">
+          <div className="relative group">
+            <Label className="absolute left-4 top-3 text-[10px] font-black uppercase tracking-widest text-primary transition-colors">
               {units.to}
             </Label>
             <Input
@@ -207,7 +209,7 @@ export function ConverterTab() {
               placeholder="0"
               value={rightValue}
               onChange={e => handleRightChange(e.target.value)}
-              className="font-[Inter] text-right tabular-nums text-base"
+              className="h-20 pt-8 pb-2 px-4 bg-background border-2 border-border rounded-xl font-[Inter] font-bold text-right tabular-nums text-3xl text-foreground focus-visible:ring-primary/30 focus-visible:border-primary transition-all duration-200"
             />
           </div>
         </CardContent>

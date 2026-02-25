@@ -4,7 +4,7 @@ import { STORAGE_KEYS } from '@/lib/constants';
 import type { Theme } from '@/types';
 
 export function useTheme() {
-  const [theme, setTheme] = useLocalStorage<Theme>(STORAGE_KEYS.THEME, 'light');
+  const [theme, setTheme] = useLocalStorage<Theme>(STORAGE_KEYS.THEME, 'dark');
 
   useEffect(() => {
     const root = document.documentElement;
