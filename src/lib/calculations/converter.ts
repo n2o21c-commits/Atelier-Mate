@@ -4,6 +4,7 @@ const CONVERSION = {
   'yd-m': { factor: 0.9144, fromUnit: 'yd', toUnit: 'm' },
   'inch-cm': { factor: 2.54, fromUnit: 'in', toUnit: 'cm' },
   'oz-g': { factor: 28.3495, fromUnit: 'oz', toUnit: 'g' },
+  'pyeong-m2': { factor: 3.30579, fromUnit: '평', toUnit: '㎡' },
 } as const;
 
 export function convertFromLeft(type: ConverterType, leftValue: number): number {

@@ -1,6 +1,6 @@
 export type MainTab = 'converter' | 'calculator' | 'finance' | 'dday';
 export type FinanceSubTab = 'vat' | 'savings' | 'loan';
-export type ConverterType = 'yd-m' | 'inch-cm' | 'oz-g';
+export type ConverterType = 'yd-m' | 'inch-cm' | 'oz-g' | 'pyeong-m2';
 export type HistoryCategory = 'converter' | 'vat' | 'savings' | 'loan';
 export type Theme = 'light' | 'dark';
 

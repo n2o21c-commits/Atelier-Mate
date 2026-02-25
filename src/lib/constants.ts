@@ -19,6 +19,7 @@ export const CONVERTER_TYPES = [
   { label: '야드 ↔ 미터', value: 'yd-m' as const, fromUnit: 'yd', toUnit: 'm' },
   { label: '인치 ↔ 센티미터', value: 'inch-cm' as const, fromUnit: 'in', toUnit: 'cm' },
   { label: '온스 ↔ 그램', value: 'oz-g' as const, fromUnit: 'oz', toUnit: 'g' },
+  { label: '평 ↔ 제곱미터', value: 'pyeong-m2' as const, fromUnit: '평', toUnit: '㎡' },
 ] as const;
 
 export const HISTORY_CATEGORY_LABELS: Record<string, string> = {
